@@ -2,6 +2,8 @@
 
 See your Hermes agents as a team on one Desktop page: who is running what, which project is stuck, what needs you, and how today went.
 
+![Company page](docs/screenshots/company-light.png)
+
 - **Team chart**: you → Head (default profile) → projects → shared worker profiles. A blue dashed line joins a worker to the project whose card it is running.
 - **Summary**: running slots against `kanban.max_in_progress`, blocked cards, the next coordinator wake.
 - **Projects**: queued, running, blocked and done-today counts per board.
@@ -87,6 +89,8 @@ Mounted by the dashboard at `/api/plugins/company/` (cookie session), so other c
 ```bash
 PYTHONPATH=~/.hermes/hermes-agent ~/.hermes/hermes-agent/venv/bin/python dashboard/test_plugin_api.py
 ```
+
+Screenshots come from a made-up home: `docs/demo/make_demo_home.py` fills an empty `HERMES_HOME` with four projects, five workers and today's runs.
 
 ## License
 
