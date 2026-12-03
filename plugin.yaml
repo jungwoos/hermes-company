@@ -1,0 +1,39 @@
+name: company
+version: 0.2.0
+manifest_version: 2
+api_version: 1
+description: "One page for a team of Hermes agents: org chart, running slots, projects, cards that need you, and today's timeline."
+license: MIT
+requires_hermes: ">=0.23.6"
+tags: [desktop, kanban, cron, dashboard]
+config_schema:
+  projects_file:
+    type: str
+    default: ""
+    label: Projects file
+    description: "YAML with `projects:` (slug, name, board, coordinator, path, stage, remote, docs). Empty = one project per kanban board."
+  workers:
+    type: list
+    default: []
+    label: Worker profiles
+    description: "Profiles shown as workers, in order. Empty = every profile that has cards."
+  head_label:
+    type: str
+    default: Hermes
+    label: Head name
+    description: "Name on the default-profile box."
+  owner_label:
+    type: str
+    default: You
+    label: Owner name
+    description: "Name on the top (human) box."
+  coordinator_job:
+    type: str
+    default: ""
+    label: Coordinator cron job
+    description: "Part of the cron job name that Approve runs once. Empty = the coordinator's first job."
+  approval_words:
+    type: dict
+    default: {}
+    label: Approval words
+    description: "Override the STATUS_LINE / APPROVALS.md words: needs, none, waiting, approve, done, self, note. See README."
