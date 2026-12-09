@@ -1,4 +1,4 @@
-# Company
+# Auto Company
 
 See your Hermes agents as a team on one Desktop page: who is running what, which project is stuck, what needs you, and how today went.
 

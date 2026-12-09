@@ -33,3 +33,10 @@ with tempfile.TemporaryDirectory() as tmp:
     assert a._sent("co", a.DEFAULT_WORDS) == [{"at": "2026-12-03 07:38", "kind": "approve", "item": "ship it", "note": "only staging"}]
     assert a._sent("co", KO) == [{"at": "2026-12-03 07:40", "kind": "done", "item": "업로드(나)", "note": ""}]
 print("ok")
+
+
+def test_split_items_keeps_parenthesised_commas_together():
+    import importlib.util, pathlib
+    spec = importlib.util.spec_from_file_location("pa_split", pathlib.Path(__file__).with_name("plugin_api.py"))
+    pa = importlib.util.module_from_spec(spec); spec.loader.exec_module(pa)
+    assert pa._split_items("A(1-2, Vercel Pro), B; C(x, y); D") == ["A(1-2, Vercel Pro)", "B", "C(x, y)", "D"]

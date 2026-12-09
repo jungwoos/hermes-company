@@ -1,4 +1,4 @@
-// Company: org chart · running slots · projects · needs attention · today's timeline.
+// Auto Company: org chart · running slots · projects · needs attention · today's timeline.
 // Data comes from this package's dashboard/plugin_api.py (GET /overview). Approve and Details only when a project has a coordinator.
 import { createElement as h, Fragment, useLayoutEffect, useRef, useState } from 'react'
 import {
@@ -22,7 +22,8 @@ import {
 
 const PATH = '/company'
 const KEY = ['company', 'overview']
-const PALETTE = ['var(--ui-accent)', 'var(--ui-purple)', 'var(--ui-green)', 'var(--ui-yellow)', 'var(--ui-warm)', 'var(--ui-red)']
+// Fixed, theme-independent hues (blue, purple, green, amber, pink, orange, teal, slate, lime) so no two workers share or nearly share a color
+const PALETTE = ['#3b82f6', '#a855f7', '#22c55e', '#eab308', '#ec4899', '#f97316', '#14b8a6', '#64748b', '#84cc16']
 // Timeline color per worker, by its place in the workers list
 const runColor = (d, who) => { const i = d.workers.findIndex(w => w.name === who); return i < 0 ? 'var(--ui-text-quaternary)' : PALETTE[i % PALETTE.length] }
 const stage = s => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '')
@@ -504,7 +505,7 @@ function Page() {
   if (!d)
     return h('div', { className: 'co' },
       h(ErrorState, {
-        title: 'Could not load Company',
+        title: 'Could not load Auto Company',
         description: 'Check that company is enabled (plugins.enabled in config.yaml) and the gateway is running.'
       }, h(Button, { variant: 'secondary', size: 'sm', onClick: () => q.refetch() }, 'Retry')))
   const first = d.projects.find(p => p.status.approvals?.length) || d.projects[0]
@@ -512,7 +513,7 @@ function Page() {
   return h('div', { className: 'co' },
     h('style', null, CSS),
     h('div', { className: 'co-head' },
-      h('h1', null, 'Company'),
+      h('h1', null, 'Auto Company'),
       h('span', { className: 'co-sub' }, `${d.projects.length} projects · ${d.workers.length} workers`),
       h('div', { className: 'co-sp' }),
       h('span', { className: 'co-sub' }, `Updated ${hhmm(d.now)} · every 30s`),
@@ -537,7 +538,7 @@ function StatusChip() {
   const bl = d.projects.reduce((n, p) => n + p.counts.blocked, 0)
   const live = d.slots.running.length > 0
   const rest = [d.features?.approvals ? `${ap} for you` : null, `${bl} blocked`, d.next_wake ? `next ${hhmm(d.next_wake[0])}` : null].filter(Boolean)
-  return h('button', { type: 'button', className: 'co-chip', onClick: () => host.navigate(PATH), title: 'Company' },
+  return h('button', { type: 'button', className: 'co-chip', onClick: () => host.navigate(PATH), title: 'Auto Company' },
     h('style', null, CSS),
     h('span', { className: `co-dot ${live ? 'live' : ''}` }), `Running ${d.slots.running.length}/${d.slots.max ?? '?'}`,
     h('span', { className: `co-dot ${ap ? 'need' : ''}` }), rest.join(' · '))
@@ -545,13 +546,13 @@ function StatusChip() {
 
 export default {
   id: 'company',
-  name: 'Company',
+  name: 'Auto Company',
   description: 'Your Hermes agents as a team: org chart, running slots, projects, approvals, today’s timeline',
   register(ctx) {
     rest = ctx.rest
     ctx.registerMany([
       { id: 'page', area: ROUTES_AREA, data: { path: PATH }, render: () => h(Page) },
-      { id: 'nav', area: SIDEBAR_NAV_AREA, data: { path: PATH, label: 'Company', codicon: 'organization' } },
+      { id: 'nav', area: SIDEBAR_NAV_AREA, data: { path: PATH, label: 'Auto Company', codicon: 'organization' } },
       { id: 'chip', area: STATUSBAR_AREAS.right, order: 110, render: () => h(StatusChip) }
     ])
   }

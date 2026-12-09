@@ -115,6 +115,22 @@ def _workspace(coordinator: str) -> Path:
     return _profile_dir(coordinator) / "workspace"
 
 
+def _split_items(field: str) -> list[str]:
+    """Split on , or ; outside parentheses, so '(1-2, Vercel Pro)' stays one item."""
+    items, depth, buf = [], 0, []
+    for ch in field:
+        if ch in "([":
+            depth += 1
+        elif ch in ")]":
+            depth = max(0, depth - 1)
+        if ch in ",;" and depth == 0:
+            items.append("".join(buf).strip()); buf = []
+        else:
+            buf.append(ch)
+    items.append("".join(buf).strip())
+    return [i for i in items if i]
+
+
 def _status_line(coordinator: str | None, words: dict) -> dict:
     if not coordinator:
         return {"raw": "", "mtime": None, "approvals": []}
@@ -129,7 +145,7 @@ def _status_line(coordinator: str | None, words: dict) -> dict:
     field = parts[4] if len(parts) > 4 else ""
     if field.lower().startswith(words["needs"].lower()) and ":" in field:
         field = field.split(":", 1)[1].strip()
-    approvals = [a.strip() for a in field.split(",") if a.strip() and a.strip().lower() not in [n.lower() for n in words["none"]]]
+    approvals = [a for a in _split_items(field) if a.lower() not in [n.lower() for n in words["none"]]]
     if not approvals and len(parts) == 4 and words["waiting"] and words["waiting"] in parts[2]:
         approvals = [parts[2].split(":", 1)[-1].strip()]
     return {
